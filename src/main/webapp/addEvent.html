@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 10px rgba(245, 87, 108, 0.2);
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-back {
+            background: #e0e0e0;
+            color: #333;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-back:hover {
+            background: #d0d0d0;
+        }
+
+        .icon {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>➕ Add New Event</h2>
+        <p class="subtitle">Fill in the details to create a new event</p>
+
+        <form action="EventAddServlet" method="post">
+            <div class="form-group">
+                <label for="eventName"><span class="icon">🎯</span>Event Name</label>
+                <input type="text" id="eventName" name="eventName" placeholder="Enter event name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category"><span class="icon">📂</span>Category</label>
+                <input type="text" id="category" name="category" placeholder="Enter category (e.g., Technical, Cultural, Sports)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="eventDate"><span class="icon">📅</span>Event Date</label>
+                <input type="date" id="eventDate" name="eventDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mode"><span class="icon">🌐</span>Mode</label>
+                <select id="mode" name="mode" required>
+                    <option value="">Select Mode</option>
+                    <option value="Online">Online</option>
+                    <option value="Offline">Offline</option>
+                    <option value="Hybrid">Hybrid</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="department"><span class="icon">🏢</span>Department</label>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="CSE">Computer Science Engineering</option>
+                    <option value="ECE">Electronics & Communication Engineering</option>
+                    <option value="Mech">Mechanical Engineering</option>
+                    <option value="Civil">Civil Engineering</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="MBA">Master of Business Administration</option>
+                    <option value="All">All Departments</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="eventDescription"><span class="icon">📝</span>Event Description</label>
+                <textarea id="eventDescription" name="eventDescription" placeholder="Enter event description (optional)"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-add">Add Event</button>
+            <a href="adminHome.html" class="btn btn-back">Back to Dashboard</a>
+        </form>
+    </div>
+
+    <script>
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('eventDate').setAttribute('min', today);
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const requiredFields = ['eventName', 'category', 'eventDate', 'mode', 'department'];
+            for (let field of requiredFields) {
+                if (document.getElementById(field).value.trim() === '') {
+                    e.preventDefault();
+                    alert('Please fill in all required fields!');
+                    return;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

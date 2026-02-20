@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Admin</title>
+    <style>
+        body { background: #f5edfa; font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;}
+        .center-box { max-width:400px; margin:80px auto; padding:36px 34px; background:#fff; border-radius:16px; box-shadow:0 7px 35px rgba(0,0,0,.12);}
+        h2 { text-align:center; margin-bottom:23px;}
+        label { font-weight:600; }
+        input { width:100%; margin-bottom:17px; padding:10px 12px; border-radius:7px; border:1.3px solid #e0dbff;}
+        button { width:100%;background:linear-gradient(135deg,#f093fb,#f5576c);border:none;padding:12px;margin-top:8px;color:white;font-size:16px;font-weight:600;border-radius:7px;cursor:pointer;}
+    </style>
+</head>
+<body>
+    <div class="center-box">
+        <h2>Add New Admin</h2>
+        <form action="AdminAddAdminServlet" method="post">
+            <label for="username">Username</label>
+            <input id="username" name="username" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+            <button type="submit">Add Admin</button>
+        </form>
+        <a href="adminHome.html">← Back to Home</a>
+    </div>
+</body>
+</html>

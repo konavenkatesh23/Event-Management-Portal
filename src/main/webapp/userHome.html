@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - CUTM</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .navbar {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-small { width: 50px; height: 50px; }
+        .brand-text h3 { color: #333; font-size: 20px; }
+        .brand-text p { color: #666; font-size: 12px; }
+        .navbar-menu { display: flex; gap: 15px; align-items: center; }
+        .welcome { color: #667eea; font-weight: 600; }
+        .btn {
+            padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;
+            font-weight: 600; text-decoration: none; display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .card .btn { width: 100%; }
+        .quick-links {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .quick-links h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .link-item {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .link-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .link-item span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">
+            <img src="images/Cutmlogo.png" alt="CUTM Logo" class="logo-small">
+            <div class="brand-text">
+                <h3>Student Portal</h3>
+                <p>Event Management System</p>
+            </div>
+        </div>
+        <div class="navbar-menu">
+            <span class="welcome" id="welcomeUser">Welcome!</span>
+            <a href="LogoutServlet" class="btn btn-danger" id="logoutBtn">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-icon">🎉</div>
+                <h3>Available Events</h3>
+                <p>Browse and register for upcoming events organized by CUTM</p>
+                <a href="EventListServlet" class="btn btn-primary">View Events</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">✅</div>
+                <h3>My Registered Events</h3>
+                <p>View all events you have registered for and download certificates</p>
+                <a href="UserViewRegisteredEventsServlet" class="btn btn-primary">My Events</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔒</div>
+                <h3>Change Password</h3>
+                <p>Update your account password to keep your account secure</p>
+                <a href="userChangePassword.html" class="btn btn-primary">Change Password</a>
+            </div>
+        </div>
+        <div class="quick-links">
+            <h2>🚀 Quick Actions</h2>
+            <div class="link-grid">
+                <a href="EventListServlet" class="link-item">
+                    <span>🎉</span>
+                    <strong>Browse Events</strong>
+                </a>
+                <a href="UserViewRegisteredEventsServlet" class="link-item">
+                    <span>✅</span>
+                    <strong>My Registrations</strong>
+                </a>
+                <a href="userChangePassword.html" class="link-item">
+                    <span>🔒</span>
+                    <strong>Security</strong>
+                </a>
+                <a href="LogoutServlet" class="link-item" id="quickLogout">
+                    <span>🚪</span>
+                    <strong>Logout</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Script to display username -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var name = sessionStorage.getItem('username') || "Student";
+            document.getElementById('welcomeUser').innerHTML = 'Welcome, <strong>' + name + '</strong>! 👋';
+        });
+        document.getElementById('logoutBtn').addEventListener('click', function() { sessionStorage.clear(); });
+        document.getElementById('quickLogout').addEventListener('click', function() { sessionStorage.clear(); });
+    </script>
+</body>
+</html>

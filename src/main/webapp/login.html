@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login - CUTM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+        .login-wrapper {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 32px rgba(80,90,230,0.14);
+            padding: 40px;
+            width: 370px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .login-wrapper img {
+            width: 80px;
+            margin-bottom: 11px;
+        }
+        .login-title {
+            font-size: 2.1rem;
+            color: #222;
+            font-weight: bold;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .login-subtitle {
+            font-size: 1rem;
+            color: #6c63ff;
+            margin: 12px 0 32px 0;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .input-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .input-label {
+            font-weight: 500;
+            color: #4d3f6b;
+            margin-bottom: 6px;
+            text-align: left;
+            width: 85%;
+        }
+        .login-input {
+            width: 85%;
+            padding: 12px 14px;
+            border: 1.5px solid #764ba2;
+            border-radius: 8px;
+            background: #fafaff;
+            font-size: 1.09rem;
+            margin-bottom: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+        .login-input:focus {
+            border-color: #667eea;
+        }
+        .login-btn {
+            margin-top: 10px;
+            width: 85%;
+            background: linear-gradient(90deg,#667eea,#764ba2);
+            color: #fff;
+            padding: 14px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s;
+        }
+        .login-btn:hover {
+            background: linear-gradient(90deg,#764ba2,#667eea);
+        }
+        .extra-links {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.04rem;
+        }
+        .extra-links a {
+            color: #7d51c6;
+            text-decoration: none;
+            margin: 0 12px;
+            transition: color 0.2s;
+        }
+        .extra-links a:hover {
+            color: #ff4874;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <img src="images/Cutmlogo.png" alt="University Logo">
+        <div class="login-title">🧑‍🎓 Student Login</div>
+        <div class="login-subtitle">Enter your registration number and password</div>
+        <form action="LoginServlet" method="POST" autocomplete="off">
+            <div class="input-group">
+                <div class="input-label">Registration Number</div>
+                <input type="text" class="login-input" name="reg_no" placeholder="Enter Registration Number" required>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label">Password</div>
+                <input type="password" class="login-input" name="password" placeholder="Enter Password" required>
+            </div>
+
+            <button class="login-btn" type="submit">Login</button>
+        </form>
+        <div class="extra-links">
+            <a href="register.html">📝 Register</a>
+            <a href="index.html">🏠 Home</a>
+        </div>
+    </div>
+</body>
+</html>

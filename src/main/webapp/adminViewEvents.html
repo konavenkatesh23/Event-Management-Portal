@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin View Events By Category</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background: #fff;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      border-radius: 13px;
+      max-width: 800px;
+      margin: 32px auto 24px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 38px;
+    }
+    .navbar .brand {
+      display: flex; align-items: center; gap: 15px;
+    }
+    .navbar img {
+      width: 40px; height: 40px; border-radius: 5px;
+    }
+    .navbar .brand h2 {
+      font-size: 22px; color: #f5576c; margin: 0 0 2px 0;
+    }
+    .navbar .brand p { color: #555; font-size: 12px; margin: 0;}
+    .container {
+      background: #fff;
+      max-width: 400px;
+      margin: 40px auto;
+      border-radius: 18px;
+      box-shadow: 0 10px 38px 0 rgba(0,0,0,0.19);
+      padding: 42px 40px 28px 40px;
+      text-align: center;
+    }
+    h3 {
+      color: #f5576c;
+      margin-bottom: 7px;
+    }
+    form label {
+      display: block;
+      margin-bottom: 12px;
+      color: #212345;
+      font-weight: 500;
+      font-size: 17px;
+    }
+    select {
+      width: 85%;
+      font-size: 16px;
+      padding: 10px 12px;
+      margin-bottom: 24px;
+      border: 1px solid #f093fb;
+      border-radius: 7px;
+      outline: none;
+      transition: border 0.2s;
+      background: #faf8fc;
+    }
+    select:focus {
+      border: 1.5px solid #f5576c;
+    }
+    .btn {
+      width: 100%;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 11px 0;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px #f093fb2b;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+      box-shadow: 0 4px 24px #f5576c2c;
+    }
+    @media (max-width:600px) {
+      .container { padding: 20px 8px 20px 8px;}
+      .navbar { flex-direction: column; gap: 8px; padding: 14px 12px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand">
+      <img src="images/Cutmlogo.png" alt="Logo">
+      <div>
+        <h2>Admin - View Events</h2>
+        <p>Event Management</p>
+      </div>
+    </div>
+    <a href="adminHome.html" style="color:#f5576c;font-weight:600;text-decoration:none;font-size:16px;">&larr; Back to Dashboard</a>
+  </div>
+  <div class="container">
+    <h3>Filter Events By Category</h3>
+    <form method="get" action="AdminViewEventsServlet">
+      <label for="category">Select Event Category:</label>
+      <select name="category" id="category" required>
+        <option value="">-- Select Category --</option>
+        <option value="Technical">Technical</option>
+        <option value="Cultural">Cultural</option>
+        <option value="Sports">Sports</option>
+        <option value="Others">Others</option>
+      </select>
+      <button type="submit" class="btn">Show Events</button>
+    </form>
+  </div>
+</body>
+</html>

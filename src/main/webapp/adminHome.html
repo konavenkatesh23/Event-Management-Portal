@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CUTM</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); min-height: 100vh; padding: 20px; }
+        .navbar { background: white; padding: 15px 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .navbar-brand { display: flex; align-items: center; gap: 15px; }
+        .logo-small { width: 50px; height: 50px; }
+        .brand-text h3 { color: #333; font-size: 20px; }
+        .brand-text p { color: #666; font-size: 12px; }
+        .navbar-menu { display: flex; gap: 15px; align-items: center; }
+        .welcome { color: #f5576c; font-weight: 600; }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.3s ease;}
+        .btn-primary { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .btn-secondary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
+        .container { max-width: 1400px; margin: 0 auto; }
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.1); transition: all 0.3s ease; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,.2); }
+        .card-icon { font-size: 50px; margin-bottom: 15px;}
+        .card h3 { color: #333; margin-bottom: 10px; font-size: 22px; }
+        .card p { color: #666; margin-bottom: 20px; line-height: 1.6; }
+        .card .btn { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">
+            <img src="images/Cutmlogo.png" alt="CUTM Logo" class="logo-small">
+            <div class="brand-text">
+                <h3>👨‍💼 Admin Panel</h3>
+                <p>Event Management System</p>
+            </div>
+        </div>
+        <div class="navbar-menu">
+            <span class="welcome">Welcome, <strong>Admin</strong>! 🛡️</span>
+            <a href="AdminLogoutServlet" class="btn btn-secondary">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="admin-grid">
+            <div class="card">
+                <div class="card-icon">➕</div>
+                <h3>Add New Event</h3>
+                <p>Create and schedule new events for students</p>
+                <a href="addEvent.html" class="btn btn-primary">Add Event</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🗂️</div>
+                <h3>Manage Events</h3>
+                <p>View, edit, and delete existing events</p>
+                <a href="EventListServlet" class="btn btn-primary">View Events</a>
+            </div>
+            <!-- NEW MODULE: View Events By Category -->
+            <div class="card">
+                <div class="card-icon">📂</div>
+                <h3>View Events By Category</h3>
+                <p>Filter and view events by selected category</p>
+                <a href="adminViewEvents.html" class="btn btn-primary">View Events By Category</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Register Student</h3>
+                <p>Register students for specific events</p>
+                <a href="adminRegisterStudent.html" class="btn btn-primary">Register</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">❌</div>
+                <h3>Unregister Student</h3>
+                <p>Remove student registrations from events</p>
+                <a href="adminUnregisterStudent.html" class="btn btn-primary">Unregister</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔑</div>
+                <h3>Change Password</h3>
+                <p>Update admin account password</p>
+                <a href="adminChangePassword.html" class="btn btn-primary">Change Password</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>View Reports</h3>
+                <p>Generate and view event reports</p>
+                <a href="EventListServlet" class="btn btn-primary">View Reports</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h3>Add New Admin</h3>
+                <p>Grant admin privileges to another user</p>
+                <a href="adminAddAdmin.html" class="btn btn-primary">Add Admin</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>View Students</h3>
+                <p>Admin: View all student records</p>
+                <a href="ViewStudentsServlet" class="btn btn-primary">View Students</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🗒️</div>
+                <h3>View Event Registrations</h3>
+                <p>Check registered & non-registered students for each event</p>
+                <a href="ViewEventRegistrationsServlet" class="btn btn-primary">View Event Registrations</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
